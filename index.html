@@ -112,6 +112,17 @@ header>*{pointer-events:auto}
 #toHome{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--ink);cursor:pointer;flex:none}
 header .brand{display:flex;align-items:center;gap:10px}header .brand>div{min-width:0}
 body.at-home header,body.at-home .demo{display:none}
+
+.hero .hbg,.hero #heroSvg,.hero .hchip{display:none!important}
+.hero .slides{position:absolute;inset:0;overflow:hidden;background:#0b0a09}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 7s linear;will-change:opacity,transform}
+.hero .slides img.on{opacity:1;transform:scale(1)}
+.hero .scap{position:absolute;top:78px;right:16px;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(11,10,9,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f4efe6;font-size:13px;font-weight:600;z-index:2;transition:opacity .5s}
+.hero .scap i{width:7px;height:7px;border-radius:50%;background:#e3a83a}
+.hero .sdots{position:absolute;bottom:118px;right:16px;display:flex;gap:6px;z-index:2;direction:rtl}
+.hero .sdots b{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);transition:background .4s,width .4s}
+.hero .sdots b.on{width:30px;background:#e3a83a}
+@media (prefers-reduced-motion:reduce){.hero .slides img{transition:opacity .6s;transform:none!important}}
 #home>.nav{display:flex!important;position:sticky!important;top:0!important;transform:none!important;width:auto!important;height:auto!important;font-size:inherit!important;z-index:5!important}
 </style>
 <section class="view" id="home" aria-label="דף הבית">
@@ -121,7 +132,7 @@ body.at-home header,body.at-home .demo{display:none}
 <rect x="90" y="150" width="20" height="24" fill="#f4efe6"/></g><path d="M58 150h84" stroke="CURRENT" stroke-width="0"/><path d="M46 164c9-6 18-6 27 0s18 6 27 0 18-6 27 0 18 6 27 0" fill="none" stroke="#3a8fd6" stroke-width="5" stroke-linecap="round"/><path d="M58 178c7-5 14-5 21 0s14 5 21 0 14-5 21 0 14 5 21 0" fill="none" stroke="#7cc0ef" stroke-width="4" stroke-linecap="round"/></svg><span style="font-family:Montserrat,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.3px;direction:ltr">Get<span style="color:#e3a83a">Room</span></span></div>
   <div class="lnk"><a data-go="hmHotels">מלונות</a><a data-go="hmRooms">חדרים</a><a data-go="hmHow">איך זה עובד</a><a data-go="hmSoon">יעדים</a></div></nav>
  <div class="hero">
-  <div class="hbg" id="heroBg"></div><svg id="heroSvg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="hbg" id="heroBg"></div><svg id="heroSvg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="slides" aria-hidden="true"><img src="img/hero/1.jpg" alt="" data-c="פטאיה" class=on><img src="img/hero/2.jpg" alt="" data-c="בנגקוק · ערב" loading=lazy><img src="img/hero/3.jpg" alt="" data-c="פוקט" loading=lazy><img src="img/hero/4.jpg" alt="" data-c="פטאיה · שקיעה" loading=lazy><img src="img/hero/5.jpg" alt="" data-c="בנגקוק" loading=lazy><img src="img/hero/6.jpg" alt="" data-c="פוקט" loading=lazy><img src="img/hero/7.jpg" alt="" data-c="פטאיה · בלילה" loading=lazy></div><div class="scap" id="scap"><i></i><span>פטאיה</span></div><div class="sdots" id="sdots"><b class=on></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
   <div class="shade"></div>
   <div class="hchip" id="heroChip"><i></i><b id="hcF">קומה 24</b><span id="hcT">סוויטה</span><b id="hcP">₪1,862</b></div>
   <div class="txt"><div class="eyebrow">הזמנת מלון מתוך הבניין</div><h1>בוחרים <em>קומה</em>,<br>לא רק מלון.</h1><p>רואים את המגדל האמיתי, מחליקים בין הקומות, ונכנסים לחדר בסרטון לפני שמזמינים.</p></div>
@@ -866,5 +877,7 @@ renderHome();renderRooms();
 drawScene();drawPlan('סוויטה');show('home');requestAnimationFrame(buildHero);
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script><script>(()=>{const im=[...document.querySelectorAll('.hero .slides img')],dt=[...document.querySelectorAll('#sdots b')],cp=document.querySelector('#scap span');if(im.length<2)return;let k=0;
+function go(n){im[k].classList.remove('on');dt[k].classList.remove('on');k=(n+im.length)%im.length;const x=im[k];x.loading='eager';x.classList.add('on');dt[k].classList.add('on');cp.parentElement.style.opacity=0;setTimeout(()=>{cp.textContent=x.dataset.c;cp.parentElement.style.opacity=1},300)}
+let t=setInterval(()=>go(k+1),5200);dt.forEach((d,i)=>d.onclick=()=>{clearInterval(t);go(i);t=setInterval(()=>go(k+1),5200)})})()</script></body>
 </html>
